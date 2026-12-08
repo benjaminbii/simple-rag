@@ -12,7 +12,7 @@ export async function generateAnswer(question: string) {
 
     // 3. Ask Claude to answer using the retrieved context.
     const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-5",
+        model: "claude-sonnet-5-5",
         max_tokens: 300,
         system: `You are a helpful DevFlow assistant.
 Answer questions using only the provided context.
