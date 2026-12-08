@@ -1,0 +1,19 @@
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    container_name: simple-rag-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: simple_rag
+      POSTGRES_USER: rag_user
+      POSTGRES_PASSWORD: change_me_local
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - rag_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  rag_postgres_data:
