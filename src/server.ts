@@ -1,5 +1,6 @@
 import express from "express";
 import "dotenv/config";
+import askRouter from "./routes/ask.js";
 
 const app = express();
 
@@ -14,6 +15,9 @@ app.get("/", (_req, res) => {
         message: "Simple RAG API is running!",
     });
 });
+
+// Mount the question-answering route.
+app.use("/api/ask", askRouter);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
