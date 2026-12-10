@@ -1,7 +1,7 @@
 import { generateAnswer } from "./rag/answer.js";
 
 async function main() {
-    const question = "How much does the Pro subscription cost?";
+    const question = "Does DevFlow offer a lifetime subscription?";
 
     console.log("Question:", question);
 

@@ -1,7 +1,7 @@
 import { createEmbedding } from "./embeddings.js";
 import { pool } from "../db.js";
 
-export async function retrieveDocuments(question: string, limit = 3) {
+export async function retrieveDocuments(question: string, limit = 3, threshold = 0.5) {
   // 1. Convert the question into an embedding.
   const questionEmbedding = await createEmbedding(question);
 
@@ -21,9 +21,10 @@ export async function retrieveDocuments(question: string, limit = 3) {
        content,
        1 - (embedding <=> $1::vector) AS score
      FROM documents
+     WHERE 1 - (embedding <=> $1::vector) >= $3
      ORDER BY embedding <=> $1::vector
      LIMIT $2`,
-    [JSON.stringify(questionEmbedding), limit],
+    [JSON.stringify(questionEmbedding), limit, threshold],
   );
   // 3. Return the matching documents.
   return result.rows;
