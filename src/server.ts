@@ -1,6 +1,7 @@
 import express from "express";
 import "dotenv/config";
 import askRouter from "./routes/ask.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.get("/", (_req, res) => {
 
 // Mount the question-answering route.
 app.use("/api/ask", askRouter);
+// Error handling middleware must come after routes.
+app.use(errorHandler);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
