@@ -2,6 +2,7 @@ import express from "express";
 import "dotenv/config";
 import askRouter from "./routes/ask.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { notFound } from "./middleware/notFound.js";
 
 const app = express();
 
@@ -19,6 +20,10 @@ app.get("/", (_req, res) => {
 
 // Mount the question-answering route.
 app.use("/api/ask", askRouter);
+
+//Handle unknown routes with a 404 response.
+app.use(notFound);
+
 // Error handling middleware must come after routes.
 app.use(errorHandler);
 
