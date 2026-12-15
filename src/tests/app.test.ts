@@ -5,7 +5,7 @@ import { generateAnswer } from "../rag/answer.js";
 import app from "../app.js";
 
 vi.mock("../rag/answer.js", () => ({
-  generateAnswer: vi.fn(),
+    generateAnswer: vi.fn(),
 }));
 
 describe("GET /", () => {
@@ -70,30 +70,86 @@ describe("POST /api/ask - validation", () => {
 });
 
 describe("POST /api/ask - success", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should return an answer for a valid question", async () => {
-    vi.mocked(generateAnswer).mockResolvedValue(
-      "The Pro plan costs $15 per month.",
-    );
-
-    const response = await request(app)
-      .post("/api/ask")
-      .send({
-        question: "How much does the Pro subscription cost?",
-      });
-
-    expect(response.status).toBe(200);
-
-    expect(response.body).toEqual({
-      question: "How much does the Pro subscription cost?",
-      answer: "The Pro plan costs $15 per month.",
+    beforeEach(() => {
+        vi.clearAllMocks();
     });
 
-    expect(generateAnswer).toHaveBeenCalledWith(
-      "How much does the Pro subscription cost?",
-    );
-  });
+    it("should return an answer for a valid question", async () => {
+        vi.mocked(generateAnswer).mockResolvedValue(
+            "The Pro plan costs $15 per month.",
+        );
+
+        const response = await request(app)
+            .post("/api/ask")
+            .send({
+                question: "How much does the Pro subscription cost?",
+            });
+
+        expect(response.status).toBe(200);
+
+        expect(response.body).toEqual({
+            question: "How much does the Pro subscription cost?",
+            answer: "The Pro plan costs $15 per month.",
+        });
+
+        expect(generateAnswer).toHaveBeenCalledWith(
+            "How much does the Pro subscription cost?",
+        );
+    });
+
+
+    it("should reject a question exceeding the maximum length", async () => {
+        const longQuestion = "a".repeat(1001);
+
+        const response = await request(app)
+            .post("/api/ask")
+            .send({
+                question: longQuestion,
+            });
+
+        expect(response.status).toBe(400);
+
+        expect(response.body).toEqual({
+            error: "Question cannot exceed 1000 characters.",
+        });
+    });
+
+
+    it("should reject malformed JSON", async () => {
+        const response = await request(app)
+            .post("/api/ask")
+            .set("Content-Type", "application/json")
+            .send('{"question": "How much does Pro cost?"');
+
+        expect(response.status).toBe(400);
+
+        expect(response.body).toEqual({
+            error: "Invalid JSON.",
+            message: "Please provide a valid JSON request body.",
+        });
+    });
+
+
+});
+
+
+describe("POST /api/ask - error handling", () => {
+    it("should return 500 when answer generation fails", async () => {
+        vi.mocked(generateAnswer).mockRejectedValue(
+            new Error("Anthropic API is unavailable"),
+        );
+
+        const response = await request(app)
+            .post("/api/ask")
+            .send({
+                question: "How much does the Pro subscription cost?",
+            });
+
+        expect(response.status).toBe(500);
+
+        expect(response.body).toEqual({
+            error: "Internal server error.",
+            message: "Something went wrong while processing your request.",
+        });
+    });
 });

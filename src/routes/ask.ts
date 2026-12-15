@@ -3,11 +3,11 @@ import { generateAnswer } from "../rag/answer.js";
 
 const router = Router();
 
-router.post("/", async (req, res) => {
+router.post("/", async (req, res, next) => {
     try {
         const { question } = req.body;
 
-        const MAX_QUESTION_LENGTH = 500; // Define a maximum length for the question.
+        const MAX_QUESTION_LENGTH = 1000; // Define a maximum length for the question.
 
 
         // 1. Make sure the question is a string.
@@ -46,11 +46,7 @@ router.post("/", async (req, res) => {
             answer,
         });
     } catch (error) {
-        console.error("Error generating answer:", error);
-
-        res.status(500).json({
-            error: "Something went wrong while generating your answer.",
-        });
+        next(error);
     }
 });
 
