@@ -153,3 +153,18 @@ describe("POST /api/ask - error handling", () => {
         });
     });
 });
+
+
+describe("404 - unknown routes", () => {
+    it("should return 404 for an unknown route", async () => {
+        const response = await request(app).get("/api/unknown");
+
+        expect(response.status).toBe(404);
+
+        expect(response.body).toEqual({
+            error: "Route not found.",
+            message: "Cannot GET /api/unknown. Please check the URL and try again.",
+        });
+    });
+});
+
