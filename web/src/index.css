@@ -3,9 +3,9 @@
 /* Dark mode is controlled by the .dark class on the HTML element. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 
+/*
   DESIGN TOKENS
-  These values define the visual identity of DevFlow.
+  These values define the visual identity of the TensorPass Help Center.
 */
 @theme {
   /* Typography */
