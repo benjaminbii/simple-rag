@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+import themeReducer from '../features/theme/themeSlice';
 
 /**
  * Creates the central Redux store for the application.
@@ -7,7 +8,9 @@ import { configureStore } from '@reduxjs/toolkit';
  * the theme, authentication, and notification features.
  */
 export const store = configureStore({
-    reducer: {},
+    reducer: {
+        theme: themeReducer,
+    },
 });
 
 /**
