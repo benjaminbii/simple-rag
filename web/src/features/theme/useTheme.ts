@@ -23,5 +23,8 @@ export const useTheme = () => {
         root.classList.toggle('dark', mode === 'dark');
 
         localStorage.setItem('theme', mode);
-    }, [mode])
+    }, [mode]);
+
+    // Return the current theme so components can use it.
+    return mode;
 }
