@@ -1,3 +1,4 @@
+import { Categories } from '../components/home/Categories';
 import { Hero } from '../components/home/Hero';
 
 /**
@@ -7,6 +8,7 @@ export const HomePage = () => {
   return (
     <>
       <Hero />
+      <Categories/>
     </>
   );
 };
