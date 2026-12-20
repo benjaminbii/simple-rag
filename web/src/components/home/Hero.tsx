@@ -1,4 +1,5 @@
 import { Container } from "../ui/Container";
+import { Icon } from "../ui/Icon";
 
 /**
  * Homepage hero section.
@@ -39,20 +40,10 @@ export const Hero = () => {
           {/* Search field — functionality will be added later. */}
           <div className="mx-auto mt-10 max-w-2xl">
             <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-lg shadow-slate-200/50 transition-shadow focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-500/10 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/10">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+              <Icon
+                name="search"
                 className="ml-2 size-5 shrink-0 text-slate-400"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
+              />
 
               <input
                 type="search"
