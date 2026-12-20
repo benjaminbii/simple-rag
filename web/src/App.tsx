@@ -1,25 +1,26 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import { ThemeToggle } from './features/theme/ThemeToggle';
+import { Layout } from './components/layout/Layout';
+import { HomePage } from './pages/HomePage';
+import { HelpCenterPage } from './pages/HelpCenterPage';
 
 /**
- * Temporary application screen for testing Redux theme switching.
- * We will replace this with the actual Help Center layout later.
+ * Root application component.
+ *
+ * BrowserRouter enables client-side navigation.
+ * Routes determines which page should be displayed
+ * based on the current URL.
  */
 function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6 dark:bg-slate-950">
-      <div className="flex flex-col items-center gap-6">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-          TensorPass Help Center
-        </h1>
-
-        <p className="text-slate-600 dark:text-slate-400">
-          Test your light and dark themes.
-        </p>
-
-        <ThemeToggle />
-      </div>
-    </main>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/help" element={<HelpCenterPage />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   );
 }
 
