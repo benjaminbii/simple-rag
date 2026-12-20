@@ -2,7 +2,15 @@
  * Defines the icons currently supported by the application.
  * Add new icon names here as the UI grows.
  */
-export type IconName = "moon" | "sun" | "search";
+export type IconName =
+  | "moon"
+  | "sun"
+  | "search"
+  | "arrow-right"
+  | "book-open"
+  | "user-round"
+  | "credit-card"
+  | "shield-check";
 
 interface IconProps {
   /** Identifies which icon should be rendered. */
@@ -47,6 +55,28 @@ export const Icon = ({ name, className = "size-5" }: IconProps) => {
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.35-4.35" />
         </>
+      )}
+      {name === "arrow-right" && <path d="M5 12h14m-7-7 7 7-7 7" />}
+      {name === "book-open" && (
+        <path d="M12 7v14m0-14C10.5 5.5 8.5 5 5 5H3v14h3c3.5 0 5 .5 6 2m0-14c1.5-1.5 3.5-2 7-2h2v14h-3c-3.5 0-5 .5-6 2" />
+      )}
+
+      {name === "user-round" && (
+        <>
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 21a7 7 0 0 1 14 0" />
+        </>
+      )}
+
+      {name === "credit-card" && (
+        <>
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path d="M2 10h20" />
+        </>
+      )}
+
+      {name === "shield-check" && (
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-3-11 2 2 4-4" />
       )}
     </svg>
   );
