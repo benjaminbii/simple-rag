@@ -1,39 +1,5 @@
 import { CategoryCard } from "./CategoryCard";
-
-/**
- * Help categories displayed on the homepage.
- *
- * Keeping category content in an array makes it easy
- * to add, remove, or update categories without changing
- * the card component.
- */
-const categories = [
-  {
-    title: "Getting Started",
-    description: "Learn the basics and get up and running with TensorPass.",
-    icon: "book-open",
-    href: "/help/getting-started",
-  },
-  {
-    title: "Account Management",
-    description: "Manage your account, profile, and personal settings.",
-    icon: "user-round",
-    href: "/help/account",
-  },
-  {
-    title: "Billing & Payments",
-    description:
-      "Find information about subscriptions, invoices, and payments.",
-    icon: "credit-card",
-    href: "/help/billing",
-  },
-  {
-    title: "Security & Privacy",
-    description: "Learn how we protect your account and personal information.",
-    icon: "shield-check",
-    href: "/help/security",
-  },
-] as const;
+import { categories } from '../../data/categories';
 
 /**
  * Homepage categories section.
