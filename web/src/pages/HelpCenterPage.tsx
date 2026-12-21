@@ -1,25 +1,51 @@
 import { useState } from "react";
+
+import { CategoryFilter } from "../components/help/CategoryFilter";
 import { HelpCategories } from "../components/help/HelpCategories";
 import { HelpCenterHero } from "../components/help/HelpCenterHero";
 import { SearchResults } from "../components/help/SearchResults";
+import { categories } from "../data/categories";
 import { popularArticles } from "../data/articles";
 import { searchArticles } from "../lib/search";
 
 /**
  * Main Help Center page.
  *
- * Manages search state and decides whether to display
- * the category browser or matching search results.
+ * Manages search and category-filter state, then displays
+ * articles matching the visitor's selected criteria.
  */
 export const HelpCenterPage = () => {
   // Stores the search text entered by the visitor.
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Derive matching articles whenever the query changes.
-  const filteredArticles = searchArticles(popularArticles, searchQuery);
+  // Stores the selected category. "all" means no category filter.
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  // Only display search results when the visitor enters a query.
-  const isSearching = searchQuery.trim().length > 0;
+  // First, find articles matching the search query.
+  const searchedArticles = searchArticles(popularArticles, searchQuery);
+
+  // Then, narrow those results to the selected category.
+  const filteredArticles =
+    selectedCategory === "all"
+      ? searchedArticles
+      : searchedArticles.filter(
+          (article) =>
+            article.category ===
+            categories.find((category) => category.id === selectedCategory)
+              ?.title,
+        );
+
+  // Show results when the visitor searches or selects a category.
+  const isFiltering =
+    searchQuery.trim().length > 0 || selectedCategory !== "all";
+
+  // Use the selected category title when filtering without search text.
+  const selectedCategoryTitle = categories.find(
+    (category) => category.id === selectedCategory,
+  )?.title;
+
+  const resultsQuery =
+    searchQuery.trim() || selectedCategoryTitle || "all articles";
 
   return (
     <>
@@ -28,8 +54,13 @@ export const HelpCenterPage = () => {
         onSearchChange={setSearchQuery}
       />
 
-      {isSearching ? (
-        <SearchResults articles={filteredArticles} query={searchQuery.trim()} />
+      <CategoryFilter
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+      />
+
+      {isFiltering ? (
+        <SearchResults articles={filteredArticles} query={resultsQuery} />
       ) : (
         <HelpCategories />
       )}
