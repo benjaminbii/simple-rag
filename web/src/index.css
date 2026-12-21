@@ -41,6 +41,16 @@
     @apply dark:bg-slate-950 dark:text-slate-100;
   }
 
+  /*
+  Hide the browser's built-in search clear button.
+  We use our own reusable Icon component instead.
+*/
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
   button {
     @apply cursor-pointer;
   }
