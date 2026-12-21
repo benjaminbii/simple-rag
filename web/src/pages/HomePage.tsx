@@ -1,5 +1,6 @@
 import { Categories } from '../components/home/Categories';
 import { FAQ } from '../components/home/FAQ';
+import { FinalCTA } from '../components/home/FinalCTA';
 import { Hero } from '../components/home/Hero';
 import { PopularArticles } from '../components/home/PopularArticles';
 
@@ -13,6 +14,7 @@ export const HomePage = () => {
       <Categories/>
       <PopularArticles/>
       <FAQ/>
+      <FinalCTA/>
     </>
   );
 };
