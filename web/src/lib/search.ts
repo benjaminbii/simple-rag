@@ -3,8 +3,14 @@ import type { Article } from '../data/articles';
 /**
  * Searches articles using a visitor's search query.
  *
- * Matches against the article title, description, and category.
- * The search is case-insensitive and ignores leading/trailing spaces.
+ * Matches against:
+ * - Article title
+ * - Article description
+ * - Category name
+ * - Article section headings
+ * - Full article paragraphs
+ *
+ * Search is case-insensitive and ignores leading/trailing spaces.
  *
  * @param articles - Articles to search through.
  * @param query - Search text entered by the visitor.
@@ -12,24 +18,28 @@ import type { Article } from '../data/articles';
  */
 export const searchArticles = (
     articles: Article[],
-    query: string,
+    query: string,  
 ): Article[] => {
-    // Remove unnecessary whitespace and normalize the search text.
     const normalizedQuery = query.trim().toLowerCase();
 
-    // Return every article when the search field is empty.
+    // Return all articles when the search field is empty.
     if (!normalizedQuery) {
         return articles;
     }
 
-    // Keep articles containing the search text in any searchable field.
     return articles.filter((article) => {
+        // Collect the main information used when searching an article.
         const searchableContent = [
             article.title,
             article.description,
             article.category,
+            ...article.content.flatMap((section) => [
+                section.heading,
+                ...section.paragraphs,
+            ]),
         ];
 
+        // Keep the article if any of its content matches the query.
         return searchableContent.some((content) =>
             content.toLowerCase().includes(normalizedQuery),
         );
