@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { CategoryFilter } from "../components/help/CategoryFilter";
 import { HelpCategories } from "../components/help/HelpCategories";
@@ -11,35 +11,80 @@ import { searchArticles } from "../lib/search";
 /**
  * Main Help Center page.
  *
- * Manages search and category-filter state, then displays
- * articles matching the visitor's selected criteria.
+ * Search queries are synchronized with the URL so visitors
+ * can share search results and retain them after refreshing.
+ * Category filtering remains local to this page.
  */
 export const HelpCenterPage = () => {
-  // Stores the search text entered by the visitor.
-  const [searchQuery, setSearchQuery] = useState("");
+  // Read and update search parameters in the current URL.
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  // Stores the selected category. "all" means no category filter.
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  // Get the initial search query from the URL.
+  const searchQuery = searchParams.get("q") ?? "";
 
-  // First, find articles matching the search query.
+  // Read the selected category from the URL.
+  // Default to "all" when no category parameter exists.
+  const selectedCategory = searchParams.get("category") ?? "all";
+
+  /**
+   * Update the URL whenever the visitor changes the search query.
+   * Using replace prevents every typed character from creating
+   * a separate browser history entry.
+   */
+  /**
+/**
+ * Updates the search query while preserving other URL parameters.
+ */
+  const handleSearchChange = (query: string) => {
+    setSearchParams(
+      (currentParams) => {
+        const nextParams = new URLSearchParams(currentParams);
+
+        if (query.trim()) {
+          nextParams.set("q", query);
+        } else {
+          nextParams.delete("q");
+        }
+
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
+
+  /**
+   * Updates the selected category while preserving the search query.
+   */
+  const handleCategoryChange = (categoryId: string) => {
+    setSearchParams(
+      (currentParams) => {
+        const nextParams = new URLSearchParams(currentParams);
+
+        if (categoryId === "all") {
+          nextParams.delete("category");
+        } else {
+          nextParams.set("category", categoryId);
+        }
+
+        return nextParams;
+      },
+      { replace: true },
+    );
+  };
+  // Search articles using the query stored in the URL.
   const searchedArticles = searchArticles(popularArticles, searchQuery);
 
-  // Then, narrow those results to the selected category.
+  // Apply the selected category filter after searching.
   const filteredArticles =
     selectedCategory === "all"
       ? searchedArticles
       : searchedArticles.filter(
-          (article) =>
-            article.category ===
-            categories.find((category) => category.id === selectedCategory)
-              ?.title,
+          (article) => article.categoryId === selectedCategory,
         );
 
-  // Show results when the visitor searches or selects a category.
   const isFiltering =
     searchQuery.trim().length > 0 || selectedCategory !== "all";
 
-  // Use the selected category title when filtering without search text.
   const selectedCategoryTitle = categories.find(
     (category) => category.id === selectedCategory,
   )?.title;
@@ -51,12 +96,12 @@ export const HelpCenterPage = () => {
     <>
       <HelpCenterHero
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
       />
 
       <CategoryFilter
         selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
+        onCategoryChange={handleCategoryChange}
       />
 
       {isFiltering ? (
