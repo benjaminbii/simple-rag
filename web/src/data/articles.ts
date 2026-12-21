@@ -4,7 +4,7 @@ import type { IconName } from '../components/ui/Icon';
  * Describes the information required to display a help article.
  */
 export interface Article {
-    /** Unique identifier for the article. */
+    /** Unique identifier used in article URLs. */
     id: string;
 
     /** Article title displayed to visitors. */
@@ -24,6 +24,12 @@ export interface Article {
 
     /** URL used to navigate to the article. */
     href: string;
+
+    /** Full article content displayed on its detail page. */
+    content: {
+        heading: string;
+        paragraphs: string[];
+    }[];
 }
 
 /**
@@ -42,6 +48,23 @@ export const popularArticles: Article[] = [
         readingTime: 4,
         icon: 'book-open',
         href: '/help/articles/getting-started',
+
+        content: [
+            {
+                heading: 'Welcome to TensorPass',
+                paragraphs: [
+                    'Welcome to TensorPass! This guide introduces the platform and helps you understand how to get started.',
+                    'Explore the available resources to learn about the features and tools provided by TensorPass.',
+                ],
+            },
+            {
+                heading: 'Getting started',
+                paragraphs: [
+                    'Begin by familiarizing yourself with the platform and its available features.',
+                    'You can explore our Help Center whenever you need additional guidance.',
+                ],
+            },
+        ],
     },
     {
         id: 'account-settings',
@@ -52,6 +75,21 @@ export const popularArticles: Article[] = [
         readingTime: 3,
         icon: 'user-round',
         href: '/help/articles/account-settings',
+        content: [
+            {
+                heading: 'Managing your account',
+                paragraphs: [
+                    'Your account settings help you manage the information and preferences associated with your TensorPass account.',
+                    'Review your account details regularly to keep your information up to date.',
+                ],
+            },
+            {
+                heading: 'Account preferences',
+                paragraphs: [
+                    'Explore the available account preferences to understand how your account can be configured.',
+                ],
+            },
+        ],
     },
     {
         id: 'billing-payments',
@@ -62,6 +100,21 @@ export const popularArticles: Article[] = [
         readingTime: 5,
         icon: 'credit-card',
         href: '/help/articles/billing-payments',
+        content: [
+            {
+                heading: 'Understanding billing',
+                paragraphs: [
+                    'This guide introduces billing and payment information available to TensorPass users.',
+                    'You can use the billing resources to understand subscriptions, invoices, and payment methods.',
+                ],
+            },
+            {
+                heading: 'Payment information',
+                paragraphs: [
+                    'Review the available payment information and billing documentation for guidance on managing payments.',
+                ],
+            },
+        ],
     },
 ];
 
