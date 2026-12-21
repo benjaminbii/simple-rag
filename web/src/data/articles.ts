@@ -75,7 +75,7 @@ export const popularArticles: Article[] = [
         title: 'Managing your account settings',
         description:
             'Learn how to update your profile, manage preferences, and customize your account.',
-        categoryId: 'account-settings',
+        categoryId: 'account',
         category: 'Account Management',
         readingTime: 3,
         icon: 'user-round',
@@ -101,7 +101,7 @@ export const popularArticles: Article[] = [
         title: 'Understanding billing and payments',
         description:
             'Find out how subscriptions, invoices, and payment methods work.',
-        categoryId: 'billing-payments',
+        categoryId: 'billing',
         category: 'Billing & Payments',
         readingTime: 5,
         icon: 'credit-card',

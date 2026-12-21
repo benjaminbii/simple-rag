@@ -4,6 +4,7 @@ import { Layout } from "./components/layout/Layout";
 import { HomePage } from "./pages/HomePage";
 import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { ArticlePage } from "./pages/ArticlePage";
+import { CategoryPage } from "./pages/CategoryPage";
 
 /**
  * Root application component.
@@ -19,6 +20,8 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/help" element={<HelpCenterPage />} />
+          {/* Dynamic category pages. */}
+          <Route path="/help/:categoryId" element={<CategoryPage />} />
           <Route path="/help/articles/:articleId" element={<ArticlePage />} />
         </Routes>
       </Layout>
