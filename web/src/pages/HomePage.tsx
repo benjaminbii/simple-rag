@@ -1,4 +1,5 @@
 import { Categories } from '../components/home/Categories';
+import { FAQ } from '../components/home/FAQ';
 import { Hero } from '../components/home/Hero';
 import { PopularArticles } from '../components/home/PopularArticles';
 
@@ -11,6 +12,7 @@ export const HomePage = () => {
       <Hero />
       <Categories/>
       <PopularArticles/>
+      <FAQ/>
     </>
   );
 };

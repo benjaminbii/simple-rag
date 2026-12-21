@@ -10,7 +10,9 @@ export type IconName =
   | "book-open"
   | "user-round"
   | "credit-card"
-  | "shield-check";
+  | "shield-check"
+  | "plus"
+  | "minus";
 
 interface IconProps {
   /** Identifies which icon should be rendered. */
@@ -78,6 +80,10 @@ export const Icon = ({ name, className = "size-5" }: IconProps) => {
       {name === "shield-check" && (
         <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-3-11 2 2 4-4" />
       )}
+
+      {name === "plus" && <path d="M12 5v14m-7-7h14" />}
+
+      {name === "minus" && <path d="M5 12h14" />}
     </svg>
   );
 };
