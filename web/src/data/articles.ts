@@ -13,7 +13,10 @@ export interface Article {
     /** Short summary of the article. */
     description: string;
 
-    /** Category the article belongs to. */
+    /** ID of the category this article belongs to. */
+    categoryId: string;
+
+    /** Display name of the article's category. */
     category: string;
 
     /** Estimated reading time in minutes. */
@@ -44,6 +47,7 @@ export const popularArticles: Article[] = [
         title: 'Getting started with TensorPass',
         description:
             'Everything you need to know to get started and make the most of TensorPass.',
+        categoryId: 'getting-started',
         category: 'Getting Started',
         readingTime: 4,
         icon: 'book-open',
@@ -71,6 +75,7 @@ export const popularArticles: Article[] = [
         title: 'Managing your account settings',
         description:
             'Learn how to update your profile, manage preferences, and customize your account.',
+        categoryId: 'account-settings',
         category: 'Account Management',
         readingTime: 3,
         icon: 'user-round',
@@ -96,6 +101,7 @@ export const popularArticles: Article[] = [
         title: 'Understanding billing and payments',
         description:
             'Find out how subscriptions, invoices, and payment methods work.',
+        categoryId: 'billing-payments',
         category: 'Billing & Payments',
         readingTime: 5,
         icon: 'credit-card',
