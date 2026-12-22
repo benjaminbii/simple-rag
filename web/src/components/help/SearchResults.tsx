@@ -9,6 +9,8 @@ interface SearchResultsProps {
 
   /** Search text entered by the visitor. */
   query: string;
+  /** Actual search term used for highlighting article text. */
+  highlightQuery: string;
 }
 
 /**
@@ -16,7 +18,11 @@ interface SearchResultsProps {
  *
  * Also provides a helpful empty state when no articles match.
  */
-export const SearchResults = ({ articles, query }: SearchResultsProps) => {
+export const SearchResults = ({
+  articles,
+  query,
+  highlightQuery,
+}: SearchResultsProps) => {
   return (
     <section className="bg-white py-12 dark:bg-slate-950">
       <Container>
@@ -39,7 +45,7 @@ export const SearchResults = ({ articles, query }: SearchResultsProps) => {
               <ArticleCard
                 key={article.id}
                 article={article}
-                highlightQuery={query}
+                highlightQuery={highlightQuery}
               />
             ))}
           </div>

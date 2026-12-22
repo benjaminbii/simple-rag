@@ -6,7 +6,7 @@ import { HelpCategories } from "../components/help/HelpCategories";
 import { HelpCenterHero } from "../components/help/HelpCenterHero";
 import { SearchResults } from "../components/help/SearchResults";
 import { categories } from "../data/categories";
-import { articles } from '../data/articles';
+import { articles } from "../data/articles";
 import { searchArticles } from "../lib/search";
 import { useDebounce } from "../hooks/useDebounce";
 import { paginate, getTotalPages } from "../lib/pagination";
@@ -148,7 +148,11 @@ export const HelpCenterPage = () => {
 
       {isFiltering ? (
         <>
-          <SearchResults articles={paginatedArticles} query={resultsQuery} />
+          <SearchResults
+            articles={paginatedArticles}
+            query={resultsQuery}
+            highlightQuery={debouncedSearch}
+          />
 
           <div className="pb-12">
             <Pagination
