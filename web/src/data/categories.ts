@@ -49,10 +49,31 @@ export const categories: Category[] = [
         href: '/help/billing',
     },
     {
+        id: 'test2',
+        title: 'Test 2',
+        description: 'Find information about subscriptions, invoices, and payments.',
+        icon: 'credit-card',
+        href: '/help/billing',
+    },
+    {
+        id: 'test3',
+        title: 'Test 3',
+        description: 'Find information about subscriptions, invoices, and payments.',
+        icon: 'credit-card',
+        href: '/help/billing',
+    },
+    {
         id: 'security',
         title: 'Security & Privacy',
         description: 'Learn how we protect your account and personal information.',
         icon: 'shield-check',
         href: '/help/security',
+    },
+    {
+        id: 'monthly',
+        title: 'monthly & Privacy',
+        description: 'Learn how we protect your account and personal information.',
+        icon: 'shield-check',
+        href: '/help/monthly',
     },
 ];

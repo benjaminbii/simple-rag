@@ -9,6 +9,8 @@ import { categories } from "../data/categories";
 import { popularArticles } from "../data/articles";
 import { searchArticles } from "../lib/search";
 import { useDebounce } from "../hooks/useDebounce";
+import { paginate, getTotalPages } from "../lib/pagination";
+import { Pagination } from "../components/ui/Pagination";
 
 /**
  * Main Help Center page.
@@ -28,6 +30,35 @@ export const HelpCenterPage = () => {
 
   // Delay committing the input until typing stops.
   const debouncedSearch = useDebounce(searchInput, 300);
+
+  // Number of articles displayed on each page.
+  const PAGE_SIZE = 6;
+
+  /**
+   * Store the selected page together with the filters
+   * that were active when that page was selected.
+   */
+  const [paginationState, setPaginationState] = useState({
+    filterKey: "",
+    page: 1,
+  });
+
+  // Identify the current search and category combination.
+  const filterKey = `${debouncedSearch}|${selectedCategory}`;
+
+  // Automatically use page 1 whenever the filters change.
+  const currentPage =
+    paginationState.filterKey === filterKey ? paginationState.page : 1;
+
+  /**
+   * Update the page while keeping track of the active filters.
+   */
+  const handlePageChange = (page: number) => {
+    setPaginationState({
+      filterKey,
+      page,
+    });
+  };
 
   /**
    * Update the URL after the visitor stops typing.
@@ -83,6 +114,16 @@ export const HelpCenterPage = () => {
           (article) => article.categoryId === selectedCategory,
         );
 
+  // Calculate how many pages are needed for the filtered articles.
+  const totalPages = getTotalPages(filteredArticles.length, PAGE_SIZE);
+
+  // Get only the articles belonging to the current page.
+  const paginatedArticles = paginate(filteredArticles, currentPage, PAGE_SIZE);
+
+  /**
+   * Return to the first page whenever search results or
+   * the selected category changes.
+   */
   const isFiltering =
     debouncedSearch.trim().length > 0 || selectedCategory !== "all";
 
@@ -106,7 +147,17 @@ export const HelpCenterPage = () => {
       />
 
       {isFiltering ? (
-        <SearchResults articles={filteredArticles} query={resultsQuery} />
+        <>
+          <SearchResults articles={paginatedArticles} query={resultsQuery} />
+
+          <div className="pb-12">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        </>
       ) : (
         <HelpCategories />
       )}

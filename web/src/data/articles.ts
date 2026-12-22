@@ -122,6 +122,58 @@ export const popularArticles: Article[] = [
             },
         ],
     },
+    {
+        id: 'billing-payment',
+        title: 'Understanding billing and payments',
+        description:
+            'Find out how subscriptions, invoices, and payment methods work.',
+        categoryId: 'billing',
+        category: 'Billing & Payments',
+        readingTime: 5,
+        icon: 'credit-card',
+        href: '/help/articles/billing-payments',
+        content: [
+            {
+                heading: 'Understanding billing',
+                paragraphs: [
+                    'This guide introduces billing and payment information available to TensorPass users.',
+                    'You can use the billing resources to understand subscriptions, invoices, and payment methods.',
+                ],
+            },
+            {
+                heading: 'Payment information',
+                paragraphs: [
+                    'Review the available payment information and billing documentation for guidance on managing payments.',
+                ],
+            },
+        ],
+    },
+    {
+        id: 'monthly-payments',
+        title: 'Understanding billing and payments',
+        description:
+            'Find out how subscriptions, invoices, and payment methods work.',
+        categoryId: 'monthly',
+        category: 'Billing & Payments',
+        readingTime: 5,
+        icon: 'credit-card',
+        href: '/help/articles/billing-payments',
+        content: [
+            {
+                heading: 'Understanding billing',
+                paragraphs: [
+                    'This guide introduces billing and payment information available to TensorPass users.',
+                    'You can use the billing resources to understand subscriptions, invoices, and payment methods.',
+                ],
+            },
+            {
+                heading: 'Payment information',
+                paragraphs: [
+                    'Review the available payment information and billing documentation for guidance on managing payments.',
+                ],
+            },
+        ],
+    },
 ];
 
 /**
