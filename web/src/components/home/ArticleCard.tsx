@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import { Icon } from "../ui/Icon";
 import type { Article } from "../../data/articles";
+import { HighlightText } from "../ui/HighlightText";
 
 /**
  * Displays a single help article preview.
@@ -11,9 +12,15 @@ import type { Article } from "../../data/articles";
  */
 interface ArticleCardProps {
   article: Article;
+
+  /** Optional search term used to highlight matching text. */
+  highlightQuery?: string;
 }
 
-export const ArticleCard = ({ article }: ArticleCardProps) => {
+export const ArticleCard = ({
+  article,
+  highlightQuery = "",
+}: ArticleCardProps) => {
   return (
     <article className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lg hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-800 dark:hover:shadow-black/20">
       {/* Article category and icon */}
@@ -30,11 +37,11 @@ export const ArticleCard = ({ article }: ArticleCardProps) => {
 
       {/* Article title and description */}
       <h3 className="mt-5 text-lg font-semibold text-slate-900 dark:text-white">
-        {article.title}
+        <HighlightText text={article.title} query={highlightQuery} />
       </h3>
 
       <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
-        {article.description}
+        <HighlightText text={article.description} query={highlightQuery} />
       </p>
 
       {/* Reading time and navigation */}

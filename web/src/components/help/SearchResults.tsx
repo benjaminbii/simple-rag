@@ -36,7 +36,11 @@ export const SearchResults = ({ articles, query }: SearchResultsProps) => {
         {articles.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
+              <ArticleCard
+                key={article.id}
+                article={article}
+                highlightQuery={query}
+              />
             ))}
           </div>
         ) : (
