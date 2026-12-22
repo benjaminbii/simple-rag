@@ -41,7 +41,7 @@ export interface Article {
  * This temporary data allows us to build the interface
  * before connecting it to the Help Center API.
  */
-export const popularArticles: Article[] = [
+export const articles: Article[] = [
     {
         id: 'getting-started',
         title: 'Getting started with TensorPass',
@@ -467,6 +467,11 @@ export const popularArticles: Article[] = [
     },
 
 ];
+/**
+ * A smaller selection of articles featured on the homepage.
+ * The full collection remains available through the articles export.
+ */
+export const popularArticles: Article[] = articles.slice(0, 3);
 
 /**
  * Returns the most popular articles for the homepage.

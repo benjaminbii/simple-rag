@@ -6,7 +6,7 @@ import { HelpCategories } from "../components/help/HelpCategories";
 import { HelpCenterHero } from "../components/help/HelpCenterHero";
 import { SearchResults } from "../components/help/SearchResults";
 import { categories } from "../data/categories";
-import { popularArticles } from "../data/articles";
+import { articles } from '../data/articles';
 import { searchArticles } from "../lib/search";
 import { useDebounce } from "../hooks/useDebounce";
 import { paginate, getTotalPages } from "../lib/pagination";
@@ -104,7 +104,7 @@ export const HelpCenterPage = () => {
   };
 
   // Search using the debounced input.
-  const searchedArticles = searchArticles(popularArticles, debouncedSearch);
+  const searchedArticles = searchArticles(articles, debouncedSearch);
 
   // Apply category filtering after searching.
   const filteredArticles =
