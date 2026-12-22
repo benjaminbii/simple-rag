@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { CategoryFilter } from "../components/help/CategoryFilter";
@@ -7,41 +8,40 @@ import { SearchResults } from "../components/help/SearchResults";
 import { categories } from "../data/categories";
 import { popularArticles } from "../data/articles";
 import { searchArticles } from "../lib/search";
+import { useDebounce } from "../hooks/useDebounce";
 
 /**
  * Main Help Center page.
  *
- * Search queries are synchronized with the URL so visitors
- * can share search results and retain them after refreshing.
- * Category filtering remains local to this page.
+ * The URL stores committed search and category filters.
+ * Local state keeps the search input responsive while typing.
  */
 export const HelpCenterPage = () => {
-  // Read and update search parameters in the current URL.
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Get the initial search query from the URL.
-  const searchQuery = searchParams.get("q") ?? "";
-
-  // Read the selected category from the URL.
-  // Default to "all" when no category parameter exists.
+  // Read the committed search query and category from the URL.
+  const urlQuery = searchParams.get("q") ?? "";
   const selectedCategory = searchParams.get("category") ?? "all";
 
+  // Store the visitor's current input independently of the URL.
+  const [searchInput, setSearchInput] = useState(urlQuery);
+
+  // Delay committing the input until typing stops.
+  const debouncedSearch = useDebounce(searchInput, 300);
+
   /**
-   * Update the URL whenever the visitor changes the search query.
-   * Using replace prevents every typed character from creating
-   * a separate browser history entry.
+   * Update the URL after the visitor stops typing.
+   * Preserve the selected category while updating the query.
    */
-  /**
-/**
- * Updates the search query while preserving other URL parameters.
- */
-  const handleSearchChange = (query: string) => {
+  useEffect(() => {
+    if (debouncedSearch === urlQuery) return;
+
     setSearchParams(
       (currentParams) => {
         const nextParams = new URLSearchParams(currentParams);
 
-        if (query.trim()) {
-          nextParams.set("q", query);
+        if (debouncedSearch.trim()) {
+          nextParams.set("q", debouncedSearch);
         } else {
           nextParams.delete("q");
         }
@@ -50,10 +50,10 @@ export const HelpCenterPage = () => {
       },
       { replace: true },
     );
-  };
+  }, [debouncedSearch, urlQuery, setSearchParams]);
 
   /**
-   * Updates the selected category while preserving the search query.
+   * Update the category without removing the current search query.
    */
   const handleCategoryChange = (categoryId: string) => {
     setSearchParams(
@@ -71,10 +71,11 @@ export const HelpCenterPage = () => {
       { replace: true },
     );
   };
-  // Search articles using the query stored in the URL.
-  const searchedArticles = searchArticles(popularArticles, searchQuery);
 
-  // Apply the selected category filter after searching.
+  // Search using the debounced input.
+  const searchedArticles = searchArticles(popularArticles, debouncedSearch);
+
+  // Apply category filtering after searching.
   const filteredArticles =
     selectedCategory === "all"
       ? searchedArticles
@@ -83,20 +84,20 @@ export const HelpCenterPage = () => {
         );
 
   const isFiltering =
-    searchQuery.trim().length > 0 || selectedCategory !== "all";
+    debouncedSearch.trim().length > 0 || selectedCategory !== "all";
 
   const selectedCategoryTitle = categories.find(
     (category) => category.id === selectedCategory,
   )?.title;
 
   const resultsQuery =
-    searchQuery.trim() || selectedCategoryTitle || "all articles";
+    debouncedSearch.trim() || selectedCategoryTitle || "all articles";
 
   return (
     <>
       <HelpCenterHero
-        searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
+        searchQuery={searchInput}
+        onSearchChange={setSearchInput}
       />
 
       <CategoryFilter
