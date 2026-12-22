@@ -13,7 +13,8 @@ export type IconName =
   | "shield-check"
   | "plus"
   | "minus"
-  | "x";
+  | "x"
+  | "arrow-left";
 
 interface IconProps {
   /** Identifies which icon should be rendered. */
@@ -86,6 +87,7 @@ export const Icon = ({ name, className = "size-5" }: IconProps) => {
 
       {name === "minus" && <path d="M5 12h14" />}
       {name === "x" && <path d="m18 6-12 12M6 6l12 12" />}
+      {name === "arrow-left" && <path d="M19 12H5m7 7-7-7 7-7" />}
     </svg>
   );
 };
