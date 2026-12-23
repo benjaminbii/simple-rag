@@ -30,13 +30,13 @@ export const CategoryFilter = ({
             Filter by category
           </h2>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="category-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-2">
             {/* The All button removes the category filter. */}
             <button
               type="button"
               onClick={() => onCategoryChange("all")}
               aria-pressed={selectedCategory === "all"}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                 selectedCategory === "all"
                   ? "bg-brand-600 text-white"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-brand-400"
@@ -55,7 +55,7 @@ export const CategoryFilter = ({
                   type="button"
                   onClick={() => onCategoryChange(category.id)}
                   aria-pressed={isSelected}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     isSelected
                       ? "bg-brand-600 text-white"
                       : "border border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-brand-400"

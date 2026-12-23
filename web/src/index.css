@@ -67,3 +67,40 @@
     @apply bg-brand-800 text-white;
   }
 }
+
+/* Keeps horizontal category scrolling subtle and consistent with the theme. */
+.category-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Custom scrollbar styling for Chrome, Edge, and Safari. */
+.category-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.category-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Use darker slate tones when dark mode is active. */
+.dark .category-scrollbar {
+  scrollbar-color: #475569 transparent;
+}
+
+.dark .category-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark .category-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #818cf8;
+}
