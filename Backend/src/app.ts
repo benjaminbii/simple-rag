@@ -2,6 +2,7 @@ import express from "express";
 import askRouter from "./routes/ask.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
+import categoryRouter from "./modules/categories/category.routes.js";
 
 const app = express();
 
@@ -19,6 +20,9 @@ app.get("/", (_req, res) => {
 
 // Mount the question-answering route.
 app.use("/api/ask", askRouter);
+
+//categories
+app.use("/api/v1/categories", categoryRouter);
 
 //Handle unknown routes with a 404 response.
 app.use(notFound);

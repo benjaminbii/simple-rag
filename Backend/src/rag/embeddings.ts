@@ -1,7 +1,11 @@
-import { pipeline, type FeatureExtractionPipeline } from "@huggingface/transformers";
+import { pipeline } from "@huggingface/transformers";
 
-let embeddingPipeline: FeatureExtractionPipeline | null = null;
+let embeddingPipeline: Awaited<ReturnType<typeof pipeline>> | null = null;
 
+/**
+ * Loads the feature extraction model once and reuses it.
+ * Caching avoids repeatedly loading the model for every question.
+ */
 async function getEmbeddingPipeline() {
   if (!embeddingPipeline) {
     embeddingPipeline = await pipeline(
@@ -13,6 +17,9 @@ async function getEmbeddingPipeline() {
   return embeddingPipeline;
 }
 
+/**
+ * Converts text into a normalized 384-dimensional embedding.
+ */
 export async function createEmbedding(text: string): Promise<number[]> {
   const extractor = await getEmbeddingPipeline();
 
