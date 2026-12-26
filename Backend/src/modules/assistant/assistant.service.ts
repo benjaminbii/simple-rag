@@ -12,8 +12,16 @@ export async function generateHelpCenterAnswer(
   question: string,
   conversationHistory: ConversationMessage[] = [],
 ) {
+  // Use recent conversation context to make follow-up questions
+  // more meaningful to the document retrieval system.
+  const retrievalQuery = conversationHistory
+    .slice(-4)
+    .map((message) => message.content)
+    .concat(question)
+    .join("\n");
+
   // 1. Retrieve relevant content from published Help Center articles.
-  const relevantChunks = await retrieveArticleChunks(question);
+  const relevantChunks = await retrieveArticleChunks(retrievalQuery);
 
   // Avoid asking the AI to answer when no documentation was found.
   if (relevantChunks.length === 0) {
