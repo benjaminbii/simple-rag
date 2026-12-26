@@ -10,8 +10,8 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-// Middleware: allows Express to read JSON request bodies.
-app.use(express.json());
+// Reject excessively large JSON requests before processing them.
+app.use(express.json({ limit: "64kb" }));
 
 // Simple health-check endpoint.
 app.get("/", (_req, res) => {

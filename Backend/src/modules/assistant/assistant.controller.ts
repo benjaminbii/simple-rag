@@ -62,18 +62,22 @@ export async function askHelpCenter(
     }
 
     // Validate conversation history before passing it to Claude.
-    if (
-      !Array.isArray(conversationHistory) ||
-      !conversationHistory.every(
+    const isValidHistory =
+      Array.isArray(conversationHistory) &&
+      conversationHistory.length <= 10 &&
+      conversationHistory.every(
         (message): message is ConversationMessage =>
           message !== null &&
           typeof message === "object" &&
           ["user", "assistant"].includes(message.role) &&
-          typeof message.content === "string",
-      )
-    ) {
+          typeof message.content === "string" &&
+          message.content.trim().length > 0 &&
+          message.content.length <= 4000,
+      );
+
+    if (!isValidHistory) {
       res.status(400).json({
-        error: "Invalid conversation history.",
+        error: "Invalid conversation history. Maximum 10 messages, with each message containing 1–4000 characters and a valid role.",
       });
       return;
     }
