@@ -1,5 +1,5 @@
-import { pool } from "../db.js";
-import { createEmbedding } from "../rag/embeddings.js";
+import { pool } from "../../db.js";
+import { createEmbedding } from "../../rag/embeddings.js";
 
 /**
  * Searches published Help Center article chunks using cosine similarity.

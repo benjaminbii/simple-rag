@@ -1,5 +1,5 @@
-import { pool } from "../db.js";
-import { createEmbedding } from "../rag/embeddings.js";
+import { pool } from "../../db.js";
+import { createEmbedding } from "../../rag/embeddings.js";
 import { splitIntoChunks } from "./chunking.js";
 
 /**
