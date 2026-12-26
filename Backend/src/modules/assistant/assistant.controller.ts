@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { indexArticle } from "./article-indexing.service.js";
 import { generateHelpCenterAnswer } from "./assistant.service.js";
+import type { ConversationMessage } from "./assistant.types.js";
 
 /**
  * Manually indexes a published article.
@@ -50,7 +51,7 @@ export async function askHelpCenter(
   next: NextFunction,
 ) {
   try {
-    const { question } = req.body;
+    const { question, conversationHistory = [] } = req.body;
 
     // Validate the visitor's question before calling the AI.
     if (typeof question !== "string" || !question.trim()) {
@@ -60,7 +61,27 @@ export async function askHelpCenter(
       return;
     }
 
-    const result = await generateHelpCenterAnswer(question.trim());
+    // Validate conversation history before passing it to Claude.
+    if (
+      !Array.isArray(conversationHistory) ||
+      !conversationHistory.every(
+        (message): message is ConversationMessage =>
+          message !== null &&
+          typeof message === "object" &&
+          ["user", "assistant"].includes(message.role) &&
+          typeof message.content === "string",
+      )
+    ) {
+      res.status(400).json({
+        error: "Invalid conversation history.",
+      });
+      return;
+    }
+
+    const result = await generateHelpCenterAnswer(
+      question.trim(),
+      conversationHistory.slice(-10),
+    );
 
     res.status(200).json(result);
   } catch (error) {
