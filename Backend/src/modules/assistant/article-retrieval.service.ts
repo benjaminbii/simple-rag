@@ -26,8 +26,9 @@ export async function retrieveArticleChunks(question: string, limit = 4) {
          FROM article_chunks ac
          INNER JOIN articles a ON a.id = ac.article_id
          WHERE a.status = 'published'
-         ORDER BY ac.embedding <=> $1::vector
-         LIMIT $2`,
+    AND 1 - (ac.embedding <=> $1::vector) >= 0.45
+ORDER BY ac.embedding <=> $1::vector
+LIMIT $2`,
         [vector, limit],
     );
 

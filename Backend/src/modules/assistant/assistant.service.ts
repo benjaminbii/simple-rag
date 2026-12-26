@@ -33,7 +33,7 @@ ${chunk.content}
   // 3. Ask Claude to answer using only the supplied documentation.
   const response = await anthropic.messages.create({
     model: "claude-sonnet-5-5",
-    max_tokens: 600,
+    max_tokens: 1000,
     system: `You are a helpful TensorPass AI Connect Help Center assistant.
 
 Answer questions using only the provided documentation.
