@@ -3,6 +3,7 @@ import askRouter from "./routes/ask.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFound } from "./middleware/notFound.js";
 import categoryRouter from "./modules/categories/category.routes.js";
+import articleRouter from "./modules/articles/article.routes.js";
 
 const app = express();
 
@@ -23,6 +24,9 @@ app.use("/api/ask", askRouter);
 
 //categories
 app.use("/api/v1/categories", categoryRouter);
+
+//articles
+app.use("/api/v1/articles", articleRouter);
 
 //Handle unknown routes with a 404 response.
 app.use(notFound);
