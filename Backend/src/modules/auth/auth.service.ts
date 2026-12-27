@@ -1,0 +1,55 @@
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { pool } from "../../db.js";
+import { authConfig } from "./auth.config.js";
+
+/**
+ * Verifies administrator credentials and creates an authentication token.
+ *
+ * Returns null when the credentials are invalid, without revealing
+ * whether the email address or password was incorrect.
+ */
+export async function loginUser(email: string, password: string) {
+    const result = await pool.query(
+        `SELECT id, name, email, password_hash, role
+         FROM users
+         WHERE email = $1`,
+        [email.toLowerCase().trim()],
+    );
+
+    const user = result.rows[0];
+
+    // Reject unknown accounts without revealing which credential failed.
+    if (!user) {
+        return null;
+    }
+
+    // Compare the submitted password with its stored bcrypt hash.
+    const passwordMatches = await bcrypt.compare(password, user.password_hash);
+
+    if (!passwordMatches) {
+        return null;
+    }
+
+    // Include only necessary, non-sensitive user information in the token.
+    const token = jwt.sign(
+        {
+            userId: user.id,
+            role: user.role,
+        },
+        authConfig.jwtSecret,
+        {
+            expiresIn: authConfig.expiresIn,
+        },
+    );
+
+    return {
+        token,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+        },
+    };
+}
