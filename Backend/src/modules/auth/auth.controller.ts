@@ -51,3 +51,19 @@ export async function login(req: Request, res: Response, next: NextFunction) {
         next(error);
     }
 }
+
+/**
+ * Ends the current administrator session by clearing the JWT cookie.
+ */
+export function logout(_req: Request, res: Response) {
+    res.clearCookie(authConfig.cookieName, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+    });
+
+    res.status(200).json({
+        message: "Logout successful.",
+    });
+}
