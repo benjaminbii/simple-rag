@@ -48,3 +48,23 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
         });
     }
 }
+
+/**
+ * Restricts a route to users with one of the specified roles.
+ *
+ * Run this after requireAuth so the user's identity is available.
+ */
+export function requireRole(...allowedRoles: AuthenticatedUser["role"][]) {
+    return (_req: Request, res: Response, next: NextFunction) => {
+        const user = res.locals.user as AuthenticatedUser | undefined;
+
+        if (!user || !allowedRoles.includes(user.role)) {
+            res.status(403).json({
+                error: "You do not have permission to perform this action.",
+            });
+            return;
+        }
+
+        next();
+    };
+}
