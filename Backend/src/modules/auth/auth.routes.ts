@@ -1,12 +1,16 @@
 import { Router } from "express";
-import { login, logout } from "./auth.controller.js";
+import { login, logout, register } from "./auth.controller.js";
+import { requireAuth, requireRole } from "./auth.middleware.js";
 
 const router = Router();
 
-// Public endpoint for administrator and editor login.
+// Public login endpoint.
 router.post("/login", login);
 
-// Clears the authentication cookie.
+// Only authenticated administrators can create editor accounts.
+router.post("/register", requireAuth, requireRole("admin"), register);
+
+// End the current session.
 router.post("/logout", logout);
 
 export default router;
