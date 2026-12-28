@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { login, logout, register } from "./auth.controller.js";
+import { login, logout, register, getCurrentUser } from "./auth.controller.js";
 import { requireAuth, requireRole } from "./auth.middleware.js";
 
 const router = Router();
@@ -12,5 +12,8 @@ router.post("/register", requireAuth, requireRole("admin"), register);
 
 // End the current session.
 router.post("/logout", logout);
+
+// Return the currently authenticated user's details.
+router.get("/me", requireAuth, getCurrentUser);
 
 export default router;

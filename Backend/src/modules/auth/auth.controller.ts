@@ -117,3 +117,23 @@ export async function register(
     next(error);
   }
 }
+
+/**
+ * Returns the currently authenticated user's details.
+ *
+ * The requireAuth middleware verifies the session before
+ * this controller is reached.
+ */
+export function getCurrentUser(_req: Request, res: Response) {
+  const user = res.locals.user as {
+    userId: number;
+    role: "admin" | "editor";
+  };
+
+  res.status(200).json({
+    user: {
+      id: user.userId,
+      role: user.role,
+    },
+  });
+}
