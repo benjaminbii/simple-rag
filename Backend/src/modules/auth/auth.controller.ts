@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { loginUser, registerUser } from "./auth.service.js";
+import { loginUser, registerUser, getUserById } from "./auth.service.js";
 import { authConfig } from "./auth.config.js";
 
 /**
@@ -119,21 +119,28 @@ export async function register(
 }
 
 /**
- * Returns the currently authenticated user's details.
+ * Returns the currently authenticated user's latest profile.
  *
  * The requireAuth middleware verifies the session before
  * this controller is reached.
  */
-export function getCurrentUser(_req: Request, res: Response) {
+export async function getCurrentUser(_req: Request, res: Response) {
   const user = res.locals.user as {
     userId: number;
     role: "admin" | "editor";
   };
 
+  const currentUser = await getUserById(user.userId);
+
+  // The account may have been deleted after the JWT was issued.
+  if (!currentUser) {
+    res.status(401).json({
+      error: "User account no longer exists.",
+    });
+    return;
+  }
+
   res.status(200).json({
-    user: {
-      id: user.userId,
-      role: user.role,
-    },
+    user: currentUser,
   });
 }

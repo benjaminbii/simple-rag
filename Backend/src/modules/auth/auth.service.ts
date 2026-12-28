@@ -78,3 +78,20 @@ export async function registerUser(
   // No returned row means the email already exists.
   return result.rows[0] ?? null;
 }
+
+/**
+ * Retrieves a user's current profile from the database.
+ *
+ * We fetch fresh details instead of relying on the JWT,
+ * which may contain older user information.
+ */
+export async function getUserById(userId: number) {
+  const result = await pool.query(
+    `SELECT id, name, email, role
+         FROM users
+         WHERE id = $1`,
+    [userId],
+  );
+
+  return result.rows[0] ?? null;
+}
