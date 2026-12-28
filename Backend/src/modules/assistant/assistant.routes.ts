@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { indexArticleHandler, askHelpCenter } from "./assistant.controller.js";
 import { requireAuth, requireRole } from "../auth/auth.middleware.js";
+import { verifyOrigin } from "../../middleware/verifyOrigin.js";
 
 const router = Router();
 
@@ -11,6 +12,7 @@ const router = Router();
 // Only authenticated admins and editors can index articles.
 router.post(
     "/index",
+    verifyOrigin,
     requireAuth,
     requireRole("admin", "editor"),
     indexArticleHandler,
